@@ -214,6 +214,7 @@ The application uses PostgreSQL through Supabase.
 
 ### Database Relationships
 
+```mermaid
 erDiagram
 PROFILES ||--o{ ORDERS : places
 PROFILES ||--o{ DESIGNS : creates
@@ -226,7 +227,7 @@ ORDERS ||--o{ ORDER_LOGS : tracks
 ORDERS ||--o{ PROOFS : contains
 PROFILES ||--o{ NOTIFICATIONS : receives
 
-````
+```
 
 ---
 
@@ -306,7 +307,7 @@ printhubink/
 ├── next.config.ts
 ├── tsconfig.json
 └── README.md
-````
+```
 
 ---
 
