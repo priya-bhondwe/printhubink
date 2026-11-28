@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Layers3 } from "lucide-react";
+import Image from "next/image";
 
 export default function Hero() {
   return (
@@ -38,21 +39,28 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="relative min-h-[380px] overflow-hidden bg-[#dce5d8] rounded-3xl flex items-center justify-center p-8">
-        <div className="absolute top-6 left-6 text-xs tracking-widest text-[#285943]">
-          DESIGNED BY YOU.
+      <div className="relative w-full min-h-[320px] md:min-h-[440px] rounded-3xl overflow-hidden bg-[#dce5d8]">
+        <Image
+          src="/images/hero.jpeg"
+          alt="Custom printed stickers, stamps and personalized print products"
+          fill
+          priority
+          sizes="(max-width: 768px) 100vw, 50vw"
+          className="object-cover"
+        />
+
+        <div className="absolute inset-0 bg-black/10" />
+
+        <div className="absolute top-6 left-6 bg-white/90 px-4 py-2 rounded-full">
+          <p className="text-xs font-semibold tracking-widest text-[#285943]">
+            DESIGNED BY YOU.
+          </p>
         </div>
 
-        <div className="bg-[#285943] text-white rounded-2xl p-10 rotate-[-8deg] shadow-2xl w-64">
-          <Layers3 size={48} />
-          <p className="text-4xl font-bold mt-8">Make it yours.</p>
-          <p className="text-sm mt-5 text-green-100">PRINT / CREATE / REPEAT</p>
-        </div>
-
-        <div className="absolute bottom-8 right-8 bg-[#e9b86e] text-[#182820] rounded-full w-28 h-28 flex items-center justify-center rotate-12 font-bold text-center shadow-lg">
-          Made
+        <div className="absolute bottom-6 right-6 bg-[#e8b66b] text-[#182820] rounded-full w-24 h-24 flex items-center justify-center text-center font-bold rotate-12 shadow-lg">
+          Made to
           <br />
-          to order.
+          order.
         </div>
       </div>
     </section>

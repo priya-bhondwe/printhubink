@@ -10,6 +10,7 @@ import {
   Package,
 } from "lucide-react";
 import type { Product } from "@/types/product";
+import Image from "next/image";
 
 const icons = {
   "labels-stickers": Sticker,
@@ -28,12 +29,20 @@ export default function ProductCard({ product }: { product: Product }) {
       href={`/products/${product.slug}`}
       className="group block bg-white border border-[#dedfd7] rounded-2xl overflow-hidden hover:shadow-lg transition-all"
     >
-      <div className="h-48 bg-[#e4ebe0] flex items-center justify-center">
-        <Icon
-          size={75}
-          strokeWidth={1.2}
-          className="text-[#285943] group-hover:scale-110 transition-transform"
-        />
+      <div className="relative w-full h-56 overflow-hidden bg-[#e8ece5]">
+        {product.image_url ? (
+          <Image
+            src={product.image_url}
+            alt={product.name}
+            fill
+            sizes="(max-width: 768px) 100vw, 33vw"
+            className="object-cover transition-transform duration-300 hover:scale-105"
+          />
+        ) : (
+          <div className="flex h-full items-center justify-center text-gray-500">
+            {product.name}
+          </div>
+        )}
       </div>
 
       <div className="p-6">
